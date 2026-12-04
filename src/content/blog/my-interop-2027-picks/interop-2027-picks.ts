@@ -11,14 +11,14 @@ export const picks: Array<Pick> = [
 		title: "CSS if() function",
 		description:
 			"An inline conditional value that returns a value based on a set of conditions.",
-		why: "this enables so much cool stuff but especially: the ability to evaluate a style query against an indivual item (therefor not requiring a container). Also it allows to do an if/elseif/else logic and eliminate a swathe of media or container query code. Alas, it is not perfect and so far you can test against `supports()`, `style()` and `media()` queries.",
+		why: `This opens up a lot of interesting possibilities, but the primary one is the ability to query against custom properties that are set on an element. Usually with @container queries you need the container and cannot query the element itself so you need more elements, i.e. a container. But with if() you don't need this. For example: background: if(style(mod(sibling-index(), 2) = 0): green; else: red;); gives a red background to every odd item`,
 	},
 	{
 		link: "https://github.com/web-platform-tests/interop/issues/1357",
 		title: "CSS @function",
 		description:
 			"Defines custom functions that take arguments and return a CSS value.",
-		why: "the ability to write a (complicated) bunch of code and be able to call that code is a",
+		why: "the ability to write a block of code and be able to call that code with the ability to pass in ",
 	},
 
 	{
@@ -26,7 +26,7 @@ export const picks: Array<Pick> = [
 		title: "CSS ident() function",
 		description:
 			'Builds an identifier from strings, integers, and other identifiers, such as view-⁠transition-⁠name: ident("item-⁠" sibling-⁠index()).',
-		why: "",
+		why: "With ident() you are able to combine custom variables with strings to yield view-transition-name rather than having to hand code or have some server-side logic to do this. ",
 	},
 
 	{

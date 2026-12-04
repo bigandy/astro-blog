@@ -2,20 +2,24 @@
 // import LanguageSwitcher from "@components/Nav/LanguageSwitcher.astro";
 
 interface Props {
-	src: string;
-	alt: string;
-	dimension?: number;
+    src: string;
+    alt: string;
+    dimension?: number;
 }
 const { src, alt, dimension = 100 } = Astro.props;
 ---
 
 <div class="settings-toggler">
-    {Astro.slots.has('menu') ? (
-        <button popovertarget="settings-toggler-menu"><img {src} {alt} height={dimension} width={dimension} /></button>
+    {Astro.slots.has("menu") ? (
+        <>
+            <button popovertarget="settings-toggler-menu">
+                <img {src} {alt} height={dimension} width={dimension} />
+            </button>
 
-        <div popover id="settings-toggler-menu">
-            <slot name="menu" />
-        </div>
+            <div popover id="settings-toggler-menu">
+                <slot name="menu" />
+            </div>
+        </>
     ) : (
         <img {src} {alt} height={dimension} width={dimension} />
     )}
@@ -38,10 +42,10 @@ const { src, alt, dimension = 100 } = Astro.props;
     button {
         all: unset;
         border-radius: 50%;
+
         &:hover,
         &:focus {
-        outline: 2px dashed;
-        cursor: pointer;
+            outline: 2px dashed;
         }
     }
 
@@ -58,7 +62,6 @@ const { src, alt, dimension = 100 } = Astro.props;
         overflow: unset;
         /* background: transparent; */
         /* min-height: 400px; */
-
     }
 
     :global(.language-switcher) {

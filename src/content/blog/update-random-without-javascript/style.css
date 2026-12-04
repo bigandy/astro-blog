@@ -1,0 +1,46 @@
+@scope (.divs) {
+    flex-wrap: wrap;
+    display: flex;
+    gap: 1rem;
+    margin-block: 3rem;
+
+    & div {
+        background: hsl(random(1deg, 360deg, 1deg) 100% 50%);
+        block-size: 50px;
+        inline-size: 50px;
+    }
+}
+
+@scope(.ident) {
+    flex-wrap: wrap;
+    margin-block: 3rem;
+    list-style: " ";
+    padding: 0;
+    margin: 0;
+    display: inline-flex;
+
+    & {
+        padding: 0 !important;
+    }
+
+    li {
+        border-radius: 50%;
+        --key: ident('--id' sibling-index());
+        background: hsl(random(var(--key), 1deg, 360deg, 1deg) 100% 50%);
+        inline-size: 50px;
+        block-size: 50px;
+
+        &:hover {
+            --key: --hover;
+        }
+    }
+}
+
+@scope(.random-dimension) {
+    & div {
+        background: unset;
+        border: 1px solid;
+        block-size: random(10px, 100px, 1px);
+        inline-size: random(10px, 100px, 1px);
+    }
+}

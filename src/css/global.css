@@ -104,6 +104,7 @@
 		padding-block: --spacing(2);
 	}
 
+	button,
 	input,
 	label {
 		cursor: pointer;

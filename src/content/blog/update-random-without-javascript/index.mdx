@@ -1,0 +1,134 @@
+---
+title: "update random() values in CSS"
+date: 2026-11-19
+draft: true
+tags: [""]
+description: ""
+---
+
+import "./style.css";
+import Example1 from './Example1.astro';
+import Example2 from './Example2.astro';
+import Example3 from './Example3.astro';
+import Example4 from './Example4.astro';
+
+## random() CSS
+
+There is a new kid in CSS town: random(). random() gives a random value based on what you specify with the parameters. Here is the syntax: `random(seed, min, max, step)`
+
+**min**, **max**, and **step** need to be of the same data type, for example if min is 1px then max and step also need to use px. For example random(10px, 100px, 10px); would yield a random value between 10px and 100px in 10px unit steps, e.g. 10px, 20px, 30px, 40px, 50px, 60px, 70px, 80px, 90px and 100px all could be produced.
+
+**seed** (optional) controls the nature of the randomness. If you want a different random value for each element, or each property, or use the same random seed. All of this is possible. There are possible values the you can provide: `auto`, `element-scoped`, `property-scoped`, `property-index-scoped`, and a `<dashed-ident>` such as `--key`. Check out the [MDN random() docs for all the information](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random).
+
+
+```css
+div {
+    height: random(10px, 100px, 10px);
+    width: random(10px, 100px, 10px);
+}
+```
+<div class="divs random-dimension">
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+</div>
+
+
+You want random background on some divs?
+
+```css
+div {
+    background: hsl(random(1deg, 360deg, 1deg) 100% 50%);
+}
+```
+<Example1 />
+
+## How to update the random() value?
+
+A question I kept asking was: how to update the random?
+
+It is possible to update the **seed** if you use Javascript to update the dashed-ident to a new value each time the button is pressed.
+
+```css
+div {
+    background: hsl(random(var(--key, --initial-cache-name), 1deg, 360deg, 1deg) 100% 50%);
+}
+```
+
+```javascript
+const button = document.getElementById("random2");
+const wrapper = document.getElementById("ex2");
+let count = 0;
+
+button.addEventListener("click", () => {
+    wrapper.style.setProperty("--key", `--cache-${count}`);
+    count++;
+});
+```
+
+<Example2 />
+
+
+<h2>CSS Only updating random()</h2>
+<p>But what if you don't want to use JavaScript and want only to use CSS?</p>
+
+### ident()
+
+<p>There is another new CSS feature called `ident()` which allows you to combine a string with a variable to create a dashed-ident. These dashed-idents can be used in a number of places including view-transition-names, anchor-name,
+custom-variables, and many more, including the dashed-ident seed in random().</p>
+
+<p>How to construct a view-transition-name with ident():</p>
+
+```css
+li {
+    view-transition-name: ident('--vt-' sibling-index());
+}
+```
+
+Would be the same as hard-coding the view-transition names like so:
+
+```html
+<ol>
+    <li style="view-transition-name: --vt-1"></li>
+    <li style="view-transition-name: --vt-2"></li>
+    <li style="view-transition-name: --vt-3"></li>
+    <li style="view-transition-name: --vt-4"></li>
+</ol>
+```
+so it would not matter if a new list item was added, or require any build process to assemble the html.
+
+### ident() with random()
+
+you can combine ident() with a custom-variable to produce a `random-key`, and if you change the custom variable you will get a new random-key so the random function will yield a different value, i.e. you will get a different background-color in our example.
+
+e.g.
+
+```css
+li {
+    --key: ident('--id' sibling-index());
+    background: hsl(random(--key, 1deg, 360deg) 100% 50%);
+
+    &:hover {
+        --key: --hover-key;
+    }
+}
+
+```
+
+<ul class="ident">
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+</ul>
+
+
+<Example3 />
+
+
+## Links
+[MDN random()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random)
